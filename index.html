@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bamboo Zongzi | Handmade Rice Cakes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d1a14;
+      --muted: #6d675c;
+      --paper: #fffaf1;
+      --panel: #fffdf8;
+      --line: #e3d7c3;
+      --leaf: #335b36;
+      --leaf-soft: #e8f0df;
+      --bamboo: #c99a4c;
+      --rice: #f7ead1;
+      --chili: #a94125;
+      --shadow: 0 24px 80px rgba(55, 42, 22, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px clamp(18px, 4vw, 56px);
+      background: rgba(255, 250, 241, 0.88);
+      border-bottom: 1px solid rgba(227, 215, 195, 0.76);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px 9px 18px 9px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.42), transparent 42%),
+        linear-gradient(135deg, #648b47, var(--leaf));
+      transform: rotate(45deg);
+      box-shadow: inset -7px -8px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand span:last-child {
+      transform: translateY(1px);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 34px);
+      color: #4b463b;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .button,
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--leaf);
+      color: #fffdf8;
+      font-weight: 900;
+      box-shadow: 0 14px 34px rgba(51, 91, 54, 0.18);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(440px, 1.14fr);
+      padding-top: 69px;
+      background: linear-gradient(90deg, var(--paper) 0 44%, #f0e2c8 44% 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 680px;
+      padding: clamp(70px, 9vw, 136px) clamp(22px, 5vw, 72px) clamp(44px, 6vw, 76px);
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin: 0 0 20px;
+      padding: 7px 10px;
+      border: 1px solid rgba(51, 91, 54, 0.24);
+      border-radius: 999px;
+      background: var(--leaf-soft);
+      color: #264729;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 9ch;
+      margin-bottom: 22px;
+      font-size: clamp(52px, 8vw, 112px);
+      line-height: 0.9;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 590px;
+      margin-bottom: 28px;
+      color: #514b40;
+      font-size: clamp(18px, 2vw, 22px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 550px;
+    }
+
+    .stat {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 620px;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% center;
+    }
+
+    .media-badge {
+      position: absolute;
+      right: clamp(18px, 4vw, 46px);
+      bottom: clamp(18px, 5vw, 58px);
+      width: min(330px, calc(100% - 36px));
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.86);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .media-badge b {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .media-badge span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    main section {
+      padding: clamp(58px, 8vw, 104px) clamp(20px, 5vw, 72px);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(280px, 0.42fr);
+      gap: 36px;
+      align-items: end;
+      max-width: 1180px;
+      margin: 0 auto 38px;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(34px, 5vw, 66px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .flavors {
+      background: #fffdf8;
+    }
+
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .card,
+    .review,
+    .order-panel,
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .card {
+      min-height: 282px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tag {
+      width: fit-content;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--rice);
+      color: #6a471e;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .card h3 {
+      margin: 34px 0 10px;
+      font-size: 25px;
+      line-height: 1.05;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .detail-band {
+      background: var(--leaf);
+      color: #fffdf8;
+    }
+
+    .detail-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .detail-shot {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: #e0d4bd;
+      aspect-ratio: 4 / 5;
+    }
+
+    .detail-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 52% center;
+    }
+
+    .detail-copy h2 {
+      margin-bottom: 22px;
+      color: #fffdf8;
+    }
+
+    .detail-copy p {
+      max-width: 580px;
+      color: #e3eadb;
+      font-size: 18px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .step {
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 18px;
+    }
+
+    .step span {
+      color: #d5dfcf;
+      font-size: 14px;
+    }
+
+    .reviews {
+      background: #edf3e6;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 14px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .review {
+      padding: clamp(24px, 4vw, 42px);
+      background: #fffdf8;
+    }
+
+    .review.featured {
+      background: var(--chili);
+      color: #fffdf8;
+    }
+
+    .review p {
+      margin-bottom: 28px;
+      font-size: clamp(21px, 3vw, 34px);
+      line-height: 1.16;
+    }
+
+    .review:not(.featured) p {
+      font-size: clamp(18px, 2vw, 24px);
+    }
+
+    .review footer {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .review small {
+      display: block;
+      margin-top: 4px;
+      opacity: 0.72;
+      font-weight: 800;
+    }
+
+    .order {
+      background: #fffdf8;
+    }
+
+    .order-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(290px, 410px);
+      gap: clamp(24px, 5vw, 60px);
+      align-items: center;
+    }
+
+    .order-panel {
+      padding: 28px;
+      background: #f8eedb;
+      box-shadow: 0 18px 54px rgba(55, 42, 22, 0.09);
+    }
+
+    .order-panel strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .order-panel p {
+      color: var(--muted);
+    }
+
+    .packs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+
+    .pack {
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffaf1;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .order-panel .button {
+      width: 100%;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 28px clamp(20px, 5vw, 72px);
+      color: #746d60;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        background: var(--paper);
+      }
+
+      .hero-copy {
+        padding-top: 88px;
+      }
+
+      .hero-media {
+        min-height: 54vh;
+      }
+
+      .section-head,
+      .detail-wrap,
+      .review-grid,
+      .order-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .flavor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav {
+        padding: 14px 16px;
+      }
+
+      .brand span:last-child {
+        max-width: 128px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav-cta {
+        min-height: 40px;
+        padding: 0 12px;
+      }
+
+      h1 {
+        font-size: 56px;
+      }
+
+      .hero-stats,
+      .steps,
+      .packs {
+        grid-template-columns: 1fr;
+      }
+
+      .media-badge {
+        position: static;
+        width: auto;
+        margin: -38px 16px 18px;
+      }
+
+      .foot {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Bamboo Zongzi home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Bamboo Zongzi</span>
+      </a>
+      <nav class="nav-links" aria-label="Product sections">
+        <a href="#flavors">Flavors</a>
+        <a href="#handmade">Handmade</a>
+        <a href="#reviews">Reviews</a>
+        <a class="nav-cta" href="#order">Order now</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Fresh handmade rice cakes</p>
+        <h1>Warm zongzi, wrapped daily.</h1>
+        <p class="lead">Sticky rice, slow-cooked fillings, and glossy bamboo leaves tied by hand for gifting, gatherings, and easy meals at home.</p>
+        <div class="hero-actions" aria-label="Primary actions">
+          <a class="button" href="#order">Order a box</a>
+          <a class="button secondary" href="#flavors">Choose flavors</a>
+        </div>
+        <div class="hero-stats" aria-label="Product highlights">
+          <div class="stat">
+            <strong>6-pack</strong>
+            <span>starter box</span>
+          </div>
+          <div class="stat">
+            <strong>24h</strong>
+            <span>fresh batch notice</span>
+          </div>
+          <div class="stat">
+            <strong>3</strong>
+            <span>signature flavors</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/zongzi-hero.png" alt="Fresh handmade zongzi wrapped in bamboo leaves with savory rice filling">
+        <div class="media-badge">
+          <b>Steamed, tied, and packed fresh.</b>
+          <span>Each zongzi is wrapped in bamboo leaves to keep the rice fragrant, glossy, and tender.</span>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="flavors" id="flavors">
+        <div class="section-head">
+          <h2>Three flavors, all deeply comforting.</h2>
+          <p>Sell by the box, mix flavors, and make the menu easy for first-time buyers to understand.</p>
+        </div>
+        <div class="flavor-grid">
+          <article class="card">
+            <div>
+              <span class="tag">Best seller</span>
+              <h3>Pork belly and mushroom</h3>
+              <p>Savory sticky rice with braised pork belly, shiitake mushroom, soy, and five-spice warmth.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <span class="tag">Classic</span>
+              <h3>Red bean sweet rice</h3>
+              <p>Soft glutinous rice with a lightly sweet red bean center, perfect for breakfast or tea.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <span class="tag">Gift box</span>
+              <h3>Salted egg and chestnut</h3>
+              <p>A richer holiday-style zongzi with salted egg yolk, chestnut, and tender seasoned rice.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="detail-band" id="handmade">
+        <div class="detail-wrap">
+          <div class="detail-shot">
+            <img src="assets/zongzi-hero.png" alt="Close view of cut zongzi showing sticky rice and savory filling">
+          </div>
+          <div class="detail-copy">
+            <h2>Made the slow way, so reheating is easy.</h2>
+            <p>Every batch is soaked, seasoned, folded, tied, and steamed until the rice turns glossy. Customers can enjoy them fresh, refrigerate for the week, or freeze for later.</p>
+            <div class="steps">
+              <div class="step">
+                <b>Bamboo leaf aroma</b>
+                <span>Leaves are rinsed and softened before wrapping.</span>
+              </div>
+              <div class="step">
+                <b>Generous filling</b>
+                <span>Each piece is filled by hand, not machine pressed.</span>
+              </div>
+              <div class="step">
+                <b>Ready to reheat</b>
+                <span>Steam 12 minutes or microwave with a damp towel.</span>
+              </div>
+              <div class="step">
+                <b>Pickup or local delivery</b>
+                <span>Great for weekly orders and festival boxes.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reviews" id="reviews">
+        <div class="section-head">
+          <h2>Food that feels like someone saved you a seat.</h2>
+          <p>Use reviews to make the page feel personal, homemade, and trustworthy.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review featured">
+            <p>"The pork zongzi tastes like the ones my aunties make for Dragon Boat Festival."</p>
+            <footer>
+              Angela C.
+              <small>Weekly customer</small>
+            </footer>
+          </article>
+          <article class="review">
+            <p>"I ordered a mixed box for my office and everyone asked where they could get more."</p>
+            <footer>
+              Marcus L.
+              <small>Gift box order</small>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <section class="order" id="order">
+        <div class="order-wrap">
+          <div>
+            <p class="eyebrow">Fresh batches every weekend</p>
+            <h2>Order a box for pickup, delivery, or gifting.</h2>
+          </div>
+          <aside class="order-panel" aria-label="Order panel">
+            <strong>$24</strong>
+            <p>Starter box of 6 handmade zongzi. Choose one flavor or mix any three.</p>
+            <div class="packs" aria-label="Available pack sizes">
+              <span class="pack">6 pack</span>
+              <span class="pack">12 pack</span>
+              <span class="pack">Gift box</span>
+            </div>
+            <a class="button" href="mailto:orders@bamboozongzi.com?subject=Zongzi%20order">Reserve a box</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Bamboo Zongzi</span>
+      <span>Handmade rice cakes wrapped fresh in bamboo leaves.</span>
+    </footer>
+  </div>
+</body>
+</html>
